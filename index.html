@@ -1,11 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#1e3a8a">
-  <meta name="apple-mobile-web-app-capable" content="yes">
   <title>CSE (AIML) Attendance</title>
   <style>
     :root { --primary: #1e3a8a; --bg: #f3f4f6; --danger: #dc2626; --success: #16a34a; --warn: #d97706; --wa: #25D366; }
@@ -49,7 +47,7 @@
     <p style="color:#6b7280; margin-top:-10px;">Department Attendance Portal</p>
     <input type="text" id="username" placeholder="Username (e.g., hod_aiml or teacher_2_1)">
     <input type="password" id="password" placeholder="Password">
-    <button onclick="login()" id="loginBtn">Login</button>
+    <button type="button" onclick="login()" id="loginBtn">Login</button>
     <p id="loginError" style="color:var(--danger); font-size:14px;"></p>
   </div>
 
@@ -57,13 +55,13 @@
   <div id="teacherView" class="hidden">
     <div style="display:flex; justify-content:space-between; align-items:center;">
       <h3 id="teacherHeader" style="margin:0;">Class Attendance</h3>
-      <button onclick="logout()" style="width:auto; padding:6px 12px; background:#6b7280; font-size:13px;">Logout</button>
+      <button type="button" onclick="logout()" style="width:auto; padding:6px 12px; background:#6b7280; font-size:13px;">Logout</button>
     </div>
 
     <div class="nav-tabs">
-      <button id="tabMark" class="active" onclick="switchTeacherTab('mark')">Mark Attendance</button>
-      <button id="tabReport" onclick="switchTeacherTab('report')">Class Reports</button>
-      <button id="tabTStudent" onclick="switchTeacherTab('student')">Student History</button>
+      <button type="button" id="tabMark" class="active" onclick="switchTeacherTab('mark')">Mark Attendance</button>
+      <button type="button" id="tabReport" onclick="switchTeacherTab('report')">Class Reports</button>
+      <button type="button" id="tabTStudent" onclick="switchTeacherTab('student')">Student History</button>
     </div>
 
     <div id="markSection">
@@ -74,7 +72,7 @@
         <div class="stat-card"><h4>Absent %</h4><p id="liveAbsentPct">0%</p></div>
       </div>
       <div id="studentList">Loading student list...</div>
-      <button onclick="submitAttendance()" id="submitBtn" style="margin-top:15px;">Submit Attendance</button>
+      <button type="button" onclick="submitAttendance()" id="submitBtn" style="margin-top:15px;">Submit Attendance</button>
     </div>
 
     <div id="teacherReportSection" class="hidden">
@@ -95,16 +93,16 @@
   <div id="hodView" class="hidden">
     <div style="display:flex; justify-content:space-between; align-items:center;">
       <h3 style="margin:0;">HOD Dashboard - AIML</h3>
-      <button onclick="logout()" style="width:auto; padding:6px 12px; background:#6b7280; font-size:13px;">Logout</button>
+      <button type="button" onclick="logout()" style="width:auto; padding:6px 12px; background:#6b7280; font-size:13px;">Logout</button>
     </div>
 
     <div class="nav-tabs">
-      <button id="hodTabReports" class="active" onclick="switchHodTab('reports')">Dept Reports</button>
-      <button id="hodTabStudent" onclick="switchHodTab('student')">Student History</button>
-      <button id="hodTabUnposted" onclick="switchHodTab('unposted')">Not Posted</button>
+      <button type="button" id="hodTabReports" class="active" onclick="switchHodTab('reports')">Dept Reports</button>
+      <button type="button" id="hodTabStudent" onclick="switchHodTab('student')">Student History</button>
+      <button type="button" id="hodTabUnposted" onclick="switchHodTab('unposted')">Not Posted</button>
     </div>
 
-    <!-- HOD TAB 1: Date Range & Multi-Level Reports -->
+    <!-- HOD TAB 1 -->
     <div id="hodReportsSection">
       <div style="display:flex; gap:8px;">
         <select id="hodYear" onchange="loadReports()">
@@ -137,31 +135,31 @@
             <input type="date" id="endDate">
           </div>
         </div>
-        <button onclick="loadReports()" style="padding:8px; font-size:14px;">Apply Date Range</button>
+        <button type="button" onclick="loadReports()" style="padding:8px; font-size:14px;">Apply Date Range</button>
       </div>
 
-      <button class="btn-export" onclick="exportCSV()">Download Excel / CSV Report</button>
+      <button type="button" class="btn-export" onclick="exportCSV()">Download Excel / CSV Report</button>
       <div id="hodReportOutput" style="margin-top:12px;">Loading analytics...</div>
     </div>
 
-    <!-- HOD TAB 2: Student-Wise Date Range Lookup -->
+    <!-- HOD TAB 2 -->
     <div id="hodStudentSection" class="hidden">
       <div id="hodStudentLookupMount"></div>
     </div>
 
-    <!-- HOD TAB 3: Unposted Attendance Tracker -->
+    <!-- HOD TAB 3 -->
     <div id="hodUnpostedSection" class="hidden">
       <label style="font-size:13px; font-weight:600;">Check Unposted Sections for Date:</label>
       <div style="display:flex; gap:8px; align-items:center;">
         <input type="date" id="unpostedDate" style="flex:2;">
-        <button onclick="loadUnposted()" style="flex:1; padding:11px;">Check</button>
+        <button type="button" onclick="loadUnposted()" style="flex:1; padding:11px;">Check</button>
       </div>
-      <button class="btn-export" onclick="exportUnpostedCSV()">Download Unposted List (CSV)</button>
+      <button type="button" class="btn-export" onclick="exportUnpostedCSV()">Download Unposted List (CSV)</button>
       <div id="unpostedOutput" style="margin-top:12px;">Select a date to check status...</div>
     </div>
   </div>
 
-  <!-- SHARED STUDENT-WISE SEARCH COMPONENT -->
+  <!-- SHARED STUDENT SEARCH COMPONENT -->
   <div id="sharedStudentSearchBox" class="hidden">
     <label style="font-size:13px; font-weight:600;">Search Student (Roll No or Name):</label>
     <input type="text" id="stuSearchQuery" placeholder="e.g., 25A91A6102 or Priya">
@@ -171,310 +169,17 @@
         <input type="date" id="stuStartDate">
       </div>
       <div style="flex:1;">
-To Date:
-Get Student Attendance
-Download Student History (CSV)
+        <label style="font-size:12px; font-weight:600;">To Date:</label>
+        <input type="date" id="stuEndDate">
+      </div>
+    </div>
+    <button type="button" onclick="searchStudentHistory()">Get Student Attendance</button>
+    <button type="button" class="btn-export" onclick="exportStudentHistoryCSV()">Download Student History (CSV)</button>
+    <div id="stuHistoryOutput" style="margin-top:12px;"></div>
+  </div>
+</div>
 
+<script>
+  const API_URL = "https://script.google.com/macros/s/AKfycbxM6b-cYirxsVeCIcRkuSrNo8Q26WKjcpTUKbcj9ZDLfMHXBZz85pIz7eZnSWvIt2E4/exec"; // <-- PASTE YOUR /exec URL HERE
 
-const API_URL = "https://script.google.com/macros/s/AKfycbxM6b-cYirxsVeCIcRkuSrNo8Q26WKjcpTUKbcj9ZDLfMHXBZz85pIz7eZnSWvIt2E4/exec"; // <-- PASTE GOOGLE APPS SCRIPT URL HERE
-let currentUser = null;
-let studentsData = [];
-let latestReportData = [];
-let latestUnpostedData = [];
-let latestStudentHistory = [];
-const todayISO = new Date().toISOString().split("T")[0];
-const monthAgoISO = new Date(Date.now() - 30 * 86400000).toISOString().split("T")[0];
-document.getElementById("attDate").value = todayISO;
-document.getElementById("unpostedDate").value = todayISO;
-document.getElementById("startDate").value = monthAgoISO;
-document.getElementById("endDate").value = todayISO;
-document.getElementById("stuStartDate").value = monthAgoISO;
-document.getElementById("stuEndDate").value = todayISO;
-async function apiCall(payload) {
-const res = await fetch(API_URL, {
-method: "POST",
-body: JSON.stringify(payload)
-});
-return await res.json();
-}
-async function login() {
-const username = document.getElementById("username").value.trim();
-const password = document.getElementById("password").value.trim();
-if (!username || !password) return;
-const btn = document.getElementById("loginBtn");
-btn.disabled = true; btn.innerText = "Verifying...";
-document.getElementById("loginError").innerText = "";
-try {
-const res = await apiCall({ action: "login", username, password });
-btn.disabled = false; btn.innerText = "Login";
-if (res.status === "success") {
-currentUser = res;
-document.getElementById("loginView").classList.add("hidden");
-if (res.role === "HOD") {
-document.getElementById("hodView").classList.remove("hidden");
-await populateSections();
-loadReports();
-} else {
-document.getElementById("teacherView").classList.remove("hidden");
-document.getElementById("teacherHeader").innerText = Year ${res.year} (${res.section});
-loadStudents();
-}
-} else {
-document.getElementById("loginError").innerText = res.message;
-}
-} catch (e) {
-btn.disabled = false; btn.innerText = "Login";
-document.getElementById("loginError").innerText = "Network error. Check API URL.";
-}
-}
-async function populateSections() {
-const res = await apiCall({ action: "getSections" });
-const secSelect = document.getElementById("hodSection");
-secSelect.innerHTML = <option value="ALL">All Sections</option>;
-if (res.sections) {
-res.sections.forEach(sec => {
-secSelect.innerHTML += <option value="${sec}">${sec}</option>;
-});
-}
-}
-function logout() {
-currentUser = null;
-location.reload();
-}
-async function loadStudents() {
-const res = await apiCall({ action: "getStudents", year: currentUser.year, section: currentUser.section });
-studentsData = (res.students || []).map(s => ({ ...s, status: "Present" }));
-renderStudents();
-}
-function renderStudents() {
-const list = document.getElementById("studentList");
-if (studentsData.length === 0) {
-list.innerHTML = "No students found for this Year & Section.";
-return;
-}
-list.innerHTML = "";
-studentsData.forEach((s, idx) => {
-const btnClass = s.status === "Present" ? "present" : "absent";
-list.innerHTML +=  <div class="student-row"> <div><strong>${s.rollNo}</strong><br><small style="color:#4b5563;">${s.name}</small></div> <button class="toggle-btn ${btnClass}" onclick="toggleStatus(${idx})">${s.status}</button> </div>;
-});
-updateLiveStats();
-}
-function toggleStatus(idx) {
-studentsData[idx].status = studentsData[idx].status === "Present" ? "Absent" : "Present";
-renderStudents();
-}
-function updateLiveStats() {
-const total = studentsData.length;
-const absent = studentsData.filter(s => s.status === "Absent").length;
-const pct = total > 0 ? ((absent / total) * 100).toFixed(1) : 0;
-document.getElementById("liveAbsentCount").innerText = ${absent} / ${total};
-document.getElementById("liveAbsentPct").innerText = ${pct}%;
-}
-async function submitAttendance() {
-const date = document.getElementById("attDate").value;
-if (!date) return alert("Please select a date.");
-if (studentsData.length === 0) return alert("No students to submit.");
-const btn = document.getElementById("submitBtn");
-btn.disabled = true; btn.innerText = "Submitting...";
-const records = studentsData.map(s => ({
-date, year: currentUser.year, section: currentUser.section,
-rollNo: s.rollNo, name: s.name, status: s.status
-}));
-const res = await apiCall({ action: "submitAttendance", records });
-btn.disabled = false; btn.innerText = "Submit Attendance";
-alert(res.status === "error" ? res.message : "Attendance submitted successfully!");
-}
-function switchTeacherTab(tab) {
-document.getElementById("tabMark").classList.toggle("active", tab === "mark");
-document.getElementById("tabReport").classList.toggle("active", tab === "report");
-document.getElementById("tabTStudent").classList.toggle("active", tab === "student");
-document.getElementById("markSection").classList.toggle("hidden", tab !== "mark");
-document.getElementById("teacherReportSection").classList.toggle("hidden", tab !== "report");
-document.getElementById("teacherStudentSection").classList.toggle("hidden", tab !== "student");
-if (tab === "report") loadReports();
-if (tab === "student") mountStudentSearch("tStudentLookupMount");
-}
-function switchHodTab(tab) {
-document.getElementById("hodTabReports").classList.toggle("active", tab === "reports");
-document.getElementById("hodTabStudent").classList.toggle("active", tab === "student");
-document.getElementById("hodTabUnposted").classList.toggle("active", tab === "unposted");
-document.getElementById("hodReportsSection").classList.toggle("hidden", tab !== "reports");
-document.getElementById("hodStudentSection").classList.toggle("hidden", tab !== "student");
-document.getElementById("hodUnpostedSection").classList.toggle("hidden", tab !== "unposted");
-if (tab === "unposted") loadUnposted();
-if (tab === "student") mountStudentSearch("hodStudentLookupMount");
-}
-function mountStudentSearch(mountId) {
-const searchBox = document.getElementById("sharedStudentSearchBox");
-searchBox.classList.remove("hidden");
-document.getElementById(mountId).appendChild(searchBox);
-}
-async function searchStudentHistory() {
-const query = document.getElementById("stuSearchQuery").value.trim();
-const startDate = document.getElementById("stuStartDate").value;
-const endDate = document.getElementById("stuEndDate").value;
-if (!query) return alert("Please enter a Roll Number or Student Name.");
-if (!startDate || !endDate) return alert("Please select From Date and To Date.");
-const out = document.getElementById("stuHistoryOutput");
-out.innerHTML = "Fetching student attendance records...";
-const payload = {
-action: "getStudentHistory",
-query,
-startDate,
-endDate,
-restrictYear: currentUser.role === "TEACHER" ? currentUser.year : "ALL",
-restrictSection: currentUser.role === "TEACHER" ? currentUser.section : "ALL"
-};
-const res = await apiCall(payload);
-if (res.status === "error") {
-out.innerHTML = <p style="color:var(--danger);">${res.message}</p>;
-return;
-}
-latestStudentHistory = res.results || [];
-if (latestStudentHistory.length === 0) {
-out.innerHTML = <p style="color:#6b7280;">No records found for "${query}" between ${startDate} and ${endDate}.</p>;
-return;
-}
-let html = "";
-latestStudentHistory.forEach(stu => {
-const badge = stu.isFrequent ? <span class="badge-danger">FREQUENT ABSENTEE</span> : "";
-html += `
-
-
-
-${stu.name} ${badge}
-
-Roll No: ${stu.rollNo} | Year ${stu.year} (${stu.section})
-
-Present / Total${stu.present} / ${stu.total}
-Absent (${stu.absent} Days)${stu.absPct}%
-; stu.logs.forEach(log => { const statusBadge = log.status === "Absent" ? ABSENT:PRESENT; html += \({log.date}</td><td>\){statusBadge}; }); html += `;
-});
-out.innerHTML = html;}
-function exportStudentHistoryCSV() {
-if (!latestStudentHistory || latestStudentHistory.length === 0) {
-return alert("Search a student first to download their history.");
-}
-const startDate = document.getElementById("stuStartDate").value;
-const endDate = document.getElementById("stuEndDate").value;
-let csv = "Roll No,Student Name,Year,Section,Date,Status,Overall Absent %\n";
-latestStudentHistory.forEach(stu => {
-stu.logs.forEach(log => {
-csv += "${stu.rollNo}","${stu.name}","${stu.year}","${stu.section}","${log.date}","${log.status}",${stu.absPct}%\n;
-});
-});
-downloadCSVFile(csv, Student_Attendance_${startDate}_to_${endDate}.csv);
-}
-async function loadUnposted() {
-const targetDate = document.getElementById("unpostedDate").value;
-if (!targetDate) return alert("Select a date first.");
-const out = document.getElementById("unpostedOutput");
-out.innerHTML = "<p style='color:#6b7280;'>Checking unposted sections...</p>";
-const res = await apiCall({ action: "getUnposted", date: targetDate });
-latestUnpostedData = res.unposted || [];
-if (latestUnpostedData.length === 0) {
-out.innerHTML = `<div style="background:#dcfce7; color:#166534; padding:12px; border-radius:8px; font-weight:600;">
-All sections have posted attendance for ${targetDate}!
-
-Date				Status`;
-return;
-}
-let html = <p style="font-size:13px; color:#b45309; font-weight:600;">${latestUnpostedData.length} Section(s) Pending on ${targetDate}:</p>;
-latestUnpostedData.forEach(item => {
-const msg = encodeURIComponent(
-Dear ${item.incharge}, reminder from HOD CSE (AIML): Please submit attendance for Year ${item.year} (${item.section}) for ${targetDate}.
-);
-const waBtn = item.phone
-? <a class="btn-wa" href="https://wa.me{item.phone}?text=${msg}" target="_blank">Remind on WhatsApp</a>
-: <span class="badge-warn">NO PHONE</span>;
-html +=  <div class="unposted-card"> <div> <strong>Year ${item.year} - ${item.section}</strong> <span class="badge-warn">NOT POSTED</span><br> <small style="color:#4b5563;">Incharge: <strong>${item.incharge}</strong></small> </div> <div>${waBtn}</div> </div>;
-});
-out.innerHTML = html;
-}
-function exportUnpostedCSV() {
-if (!latestUnpostedData || latestUnpostedData.length === 0) {
-return alert("No unposted sections to export for this date.");
-}
-const targetDate = document.getElementById("unpostedDate").value;
-let csv = "Date,Year,Section,Class Incharge Name,Phone,Status\n";
-latestUnpostedData.forEach(u => {
-csv += "${targetDate}","${u.year}","${u.section}","${u.incharge}","${u.phone || 'N/A'}","NOT POSTED"\n;
-});
-downloadCSVFile(csv, AIML_Unposted_Sections_${targetDate}.csv);
-}
-function toggleCustomDates() {
-const period = document.getElementById("hodPeriod").value;
-const box = document.getElementById("customDateBox");
-if (period === "custom") {
-box.classList.remove("hidden");
-} else {
-box.classList.add("hidden");
-loadReports();
-}
-}
-async function loadReports() {
-const isHOD = currentUser.role === "HOD";
-const period = isHOD ? document.getElementById("hodPeriod").value : document.getElementById("tPeriod").value;
-const year = isHOD ? document.getElementById("hodYear").value : currentUser.year;
-const section = isHOD ? document.getElementById("hodSection").value : currentUser.section;
-const startDate = isHOD ? document.getElementById("startDate").value : "";
-const endDate = isHOD ? document.getElementById("endDate").value : "";
-const targetDiv = document.getElementById(isHOD ? "hodReportOutput" : "teacherReportOutput");
-if (period === "custom" && (!startDate || !endDate)) {
-return alert("Please select both From Date and To Date.");
-}
-targetDiv.innerHTML = "Generating report...";
-const res = await apiCall({ action: "getReports", period, year, section, startDate, endDate });
-latestReportData = res.students || [];
-let html =  <div class="card-grid"> <div class="stat-card"><h4>Total Absent</h4><p>${res.summary.totalAbsent}</p></div> <div class="stat-card"><h4>Absent %</h4><p>${res.summary.absentPercentage}%</p></div> </div>;
-if (isHOD && res.sectionBreakdown && res.sectionBreakdown.length > 0) {
-html += `Section & Year Summary
-; res.sectionBreakdown.forEach(b => { html += 
-
-Year & Section
-	Absent / Total	Absent %
-Year \({b.year} - \){b.section}	\({b.absent} / \){b.total}	${b.absPct}%
-
-`;
-});
-html += </table>;
-}
-html += <h4 style="margin-bottom:8px;">Student Breakdown ${isHOD ? '(>25% Absent Highlighted)' : ''}</h4>;
-if (latestReportData.length === 0) {
-html += "No attendance records found for this selection.";
-} else {
-latestReportData.forEach(s => {
-const highlight = (isHOD && s.isFrequent) ? "highlight-absent" : "";
-const badge = (isHOD && s.isFrequent) ? <span class="badge-danger">FREQUENT ABSENTEE</span> : "";
-html +=  <div class="student-row ${highlight}"> <div> <strong>${s.rollNo}</strong> <small>(Y${s.year}-${s.section})</small> ${badge}<br> <small style="color:#4b5563;">${s.name}</small> </div> <div style="text-align:right;"> <strong>${s.absent} / ${s.total}</strong><br> <small style="color:${s.isFrequent ? '#dc2626' : '#4b5563'}; font-weight:600;">${s.absPct}% Abs</small> </div> </div>;
-});
-}
-targetDiv.innerHTML = html;
-}
-function exportCSV() {
-if (!latestReportData || latestReportData.length === 0) {
-return alert("No report data available to export.");
-}
-const year = document.getElementById("hodYear").value;
-const section = document.getElementById("hodSection").value;
-const period = document.getElementById("hodPeriod").value;
-const rangeTag = period === "custom"
-? ${document.getElementById("startDate").value}_to_${document.getElementById("endDate").value}
-: period;
-let csv = "Roll No,Student Name,Year,Section,Present Count,Absent Count,Total Classes,Absent Percentage,Frequent Absentee\n";
-latestReportData.forEach(s => {
-csv += "${s.rollNo}","${s.name}","${s.year}","${s.section}",${s.present},${s.absent},${s.total},${s.absPct}%,${s.isFrequent ? "YES" : "NO"}\n;
-});
-downloadCSVFile(csv, AIML_Report_Y${year}_${section}_${rangeTag}.csv);
-}
-function downloadCSVFile(csvContent, filename) {
-const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
-const url = URL.createObjectURL(blob);
-const link = document.createElement("a");
-link.href = url;
-link.setAttribute("download", filename);
-document.body.appendChild(link);
-link.click();
-document.body.removeChild(link);
-}
-
+  let currentUser = null;
